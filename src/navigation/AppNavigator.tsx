@@ -1,6 +1,7 @@
 ﻿import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
 import { Service } from '../types';
 import { ServicesScreen } from '../screens/ServicesScreen';
 import { SelectDateTimeScreen } from '../screens/SelectDateTimeScreen';
@@ -46,7 +47,24 @@ const BookStackNavigator: React.FC = () => (
 );
 
 export const AppNavigator: React.FC = () => (
-  <Tab.Navigator screenOptions={{ headerShown: false }}>
+  <Tab.Navigator
+    screenOptions={({ route }) => ({
+      headerShown: false,
+      tabBarActiveTintColor: '#0f172a',
+      tabBarInactiveTintColor: '#64748b',
+      tabBarIcon: ({ focused, color, size }) => {
+        let iconName: keyof typeof Ionicons.glyphMap = 'calendar-outline';
+        if (route.name === 'BookTab') {
+          iconName = focused ? 'calendar' : 'calendar-outline';
+        } else if (route.name === 'MyBookingsTab') {
+          iconName = focused ? 'list' : 'list-outline';
+        } else if (route.name === 'SettingsTab') {
+          iconName = focused ? 'settings' : 'settings-outline';
+        }
+        return <Ionicons name={iconName} size={size} color={color} />;
+      },
+    })}
+  >
     <Tab.Screen name="BookTab" component={BookStackNavigator} options={{ title: 'Book' }} />
     <Tab.Screen
       name="MyBookingsTab"
